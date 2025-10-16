@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ravi — Travel Portfolio</title>
+  <style>
+    /* ===== COLORS & VARIABLES ===== */
+    :root {
+      --primary: #ff6b6b;
+      --secondary: #4ecdc4;
+      --bg: #1a1a2e;
+      --card-bg: #162447;
+      --text: #f0f0f0;
+      --muted: #a0a0a0;
+      --border: #0f3460;
+    }
+
+    /* ===== GENERAL RESET ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { margin-bottom: 12px; }
+    ul { list-style: none; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(26,26,46,0.95);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+    }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; }
+    nav .logo { font-size: 22px; font-weight: bold; color: var(--secondary); }
+    nav .nav-links a { margin-left: 25px; font-size: 16px; color: var(--text); transition: color 0.3s; }
+    nav .nav-links a:hover { color: var(--primary); }
+
+    /* ===== HERO ===== */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 90vh;
+      text-align: center;
+      padding: 0 20px;
+      background: linear-gradient(to right bottom, var(--primary), var(--secondary));
+      color: #fff;
+    }
+    .hero h1 { font-size: 48px; margin-bottom: 15px; }
+    .hero p { font-size: 20px; color: #e0e0e0; margin-bottom: 20px; }
+    .hero button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #fff;
+      color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .hero button:hover { transform: scale(1.05); }
+
+    /* ===== DESTINATIONS CARDS ===== */
+    section { padding: 80px 50px; }
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-content { padding: 15px; }
+    .card-content h3 { color: var(--secondary); margin-bottom: 10px; }
+    .card-content p { color: var(--muted); font-size: 14px; }
+
+    /* ===== GALLERY ===== */
+    .gallery { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+      gap: 15px; 
+      margin-bottom: 30px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 200px; /* fixed height for all images */
+      object-fit: cover; 
+      border-radius: 10px;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* ===== CONTACT ===== */
+    .contact { text-align: center; }
+    .contact p { margin-bottom: 10px; color: var(--muted); }
+    .contact a { color: var(--primary); }
+
+    /* ===== FOOTER ===== */
+    footer { text-align: center; padding: 20px 0; color: var(--muted); border-top: 1px solid var(--border); }
+
+    /* ===== MEDIA ===== */
+    @media(max-width:768px){ nav { padding: 15px 20px; } .hero h1 { font-size: 36px; } }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <div class="logo">Ravi Travels</div>
+      <div class="nav-links">
+        <a href="#destinations">Destinations</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Discover Amazing Places 🌍</h1>
+    <p>Explore top tourist destinations curated by me with cloud-powered project insights.</p>
+    <button onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">View Destinations</button>
+  </section>
+
+  <!-- DESTINATIONS CARDS -->
+  <section id="destinations">
+    <h2 style="text-align:center; margin-bottom:30px;">Top Tourist Places</h2>
+    <div class="cards-container">
+      <div class="card">
+        <img src="assets/paris.jpg" alt="Paris">
+        <div class="card-content">
+          <h3>Paris, France</h3>
+          <p>The city of lights, romance, and iconic Eiffel Tower.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/maldives.jpg" alt="Maldives">
+        <div class="card-content">
+          <h3>Maldives</h3>
+          <p>Pristine beaches and turquoise waters perfect for relaxation.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/tokyo.jpg" alt="Tokyo">
+        <div class="card-content">
+          <h3>Tokyo, Japan</h3>
+          <p>A vibrant mix of tradition, technology, and delicious food.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/newyork.jpg" alt="New York">
+        <div class="card-content">
+          <h3>New York, USA</h3>
+          <p>The city that never sleeps with iconic skyline and culture.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY + UPLOAD -->
+  <section id="gallery">
+    <h2 style="text-align:center; margin-bottom:20px;">Travel Gallery</h2>
+
+    <div class="gallery">
+      <img src="assets/beach.jpg" alt="Beach">
+      <img src="assets/mountain.jpg" alt="Mountain">
+      <img src="assets/forest.jpg" alt="Forest">
+      <img src="assets/desert.jpg" alt="Desert">
+      <img src="assets/city.jpg" alt="Cityscape">
+      <img src="assets/temple.jpg" alt="Temple">
+    </div>
+
+    <!-- UPLOAD BOX -->
+    <h3 style="text-align:center; margin:30px 0 10px;">Upload Your Travel Photo</h3>
+    <form action="/upload" method="POST" enctype="multipart/form-data" style="text-align:center;">
+      <input type="file" name="touristImage" accept="image/*" required>
+      <button type="submit" style="padding:8px 15px; margin-left:10px; background-color:var(--secondary); border:none; border-radius:5px; color:#fff; cursor:pointer;">
+        Upload
+      </button>
+    </form>
+    <p style="text-align:center; color:var(--muted); font-size:14px; margin-top:5px;">*Only image files are allowed.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>📧 <a href="mailto:ravis584643@gmail.com">ravis584643@gmail.com</a></p>
+    <p>📞 +91 96524 98673</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>© <span id="year"></span> Ravi Travels. All rights reserved.</footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
